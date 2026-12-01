@@ -12,13 +12,13 @@ class Solution {
             boolean leftIsBig    =   midCol-1 >= startCol  &&  mat[maxRow][midCol-1] > mat[maxRow][midCol];
             boolean rightIsBig   =   midCol+1 <= endCol    &&  mat[maxRow][midCol+1] > mat[maxRow][midCol];
             
-            if(!leftIsBig && !rightIsBig)   // we have found the peak element
+            if(!leftIsBig && !rightIsBig)   
                 return new int[]{maxRow, midCol};
             
-            else if(rightIsBig)  // if rightIsBig, then there is an element in 'right' that is bigger than all the elements in the 'midCol', 
-                startCol = midCol+1; //so 'midCol' cannot have a 'peakPlane'
+            else if(rightIsBig)  
+                startCol = midCol+1; 
             
-            else // leftIsBig
+            else 
                 endCol = midCol-1;
         }
         return null;
